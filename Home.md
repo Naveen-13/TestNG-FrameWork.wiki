@@ -162,25 +162,25 @@ driver.switchTo().frame(driver.findElement(By.className("demo-frame")));
 
 Tell me challenge faced by u and how u solved it?
 
-driver.get("https://rahulshettyacademy.com/AutomationPractice/");
-		System.out.println(driver.findElements(By.tagName("a")).size());
-		int linkCount = driver.findElements(By.xpath("//div[@id='gf-BIG']//td[1]//a")).size();
-		for(int i=1; i<linkCount; i++) {
-			driver.findElements(By.xpath("//div[@id='gf-BIG']//td[1]//a")).get(i).sendKeys(Keys.CONTROL, Keys.ENTER);   //How to open multiple links in //differnt tabs
-		}
-		Set<String> windows = driver.getWindowHandles();
-		Iterator<String> it = windows.iterator();
-		String parentId = it.next();
+                `driver.get("https://rahulshettyacademy.com/AutomationPractice/");`
+		`System.out.println(driver.findElements(By.tagName("a")).size());`
+		`int linkCount = driver.findElements(By.xpath("//div[@id='gf-BIG']//td[1]//a")).size();`
+		`for(int i=1; i<linkCount; i++) {`
+			`driver.findElements(By.xpath("//div[@id='gf-BIG']//td[1]//a")).get(i).sendKeys(Keys.CONTROL, Keys.ENTER);   //How to open multiple links in //differnt tabs`
+		`}`
+		`Set<String> windows = driver.getWindowHandles();`
+		`Iterator<String> it = windows.iterator();`
+		`String parentId = it.next();`
 		
-		while(it.hasNext()) {
-			driver.switchTo().window(it.next());
-			System.out.println(driver.getTitle());
-		}
-		Thread.sleep(5000);
-		driver.switchTo().window(parentId);  // this is did to again move to parent link
-		driver.findElement(By.id("autocomplete")).sendKeys("hhhh");   //performing action on parent link just to validate  
+		`while(it.hasNext()) {`
+			`driver.switchTo().window(it.next());`
+			`System.out.println(driver.getTitle());`
+		`}`
+		`Thread.sleep(5000);`
+		`driver.switchTo().window(parentId);  // this is did to again move to parent link`
+		`driver.findElement(By.id("autocomplete")).sendKeys("hhhh");   //performing action on parent link just to validate  `
 		
-	}
+	`}`
 CALENDER PROBLEM ON HOLD -- TRY TO SOLVE IT ON spicejett website  -- section 11
 
 Scrolling handle via selenium:
