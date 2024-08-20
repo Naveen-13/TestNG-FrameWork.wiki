@@ -1,12 +1,12 @@
 # Selenium basics
 
 Maven-archetype-quickstart
-Selenium Features:
-	• It is Open source
-	• It is exclusively for Web Based Applicarions
-	• Selenium Supports - Chrome, Firefox, IE, safari
-	• Supports multiple platform - Windows, Linux, Apple OS
-	• It can be coded in - java, C#, python, javascript, php, ruby
+**Selenium Features**:
+* It is Open source
+* It is exclusively for Web Based Applicarions
+* Selenium Supports - Chrome, Firefox, IE, safari
+* Supports multiple platform - Windows, Linux, Apple OS
+* It can be coded in - java, C#, python, javascript, php, ruby
 
 WebDriver driver = new ChromeDriver();
 
@@ -15,29 +15,29 @@ WebDriver driver = new ChromeDriver();
 
 
 Q: Difference between Selenium and Webdriver?
-Webdriver is a interface, ChromeDriver is class
-so when we write WebDriver driver = new ChromeDriver();
-it means ChromeDriver(); is implementing the Webdriver interface
+* Webdriver is a interface, ChromeDriver is class
+* so when we write WebDriver driver = new ChromeDriver();
+* it means ChromeDriver(); is implementing the Webdriver interface
 
 Selenium Webdriver Architecture:
-	• After you trigger the Test, complete Selenium code (Client) which we have written will be converted to Json format
-	• Generated Json is sent to Browser Driver (Server) through http Protocol
-	• Note: Each browser contains a separate browser driver
-	• Browser drivers communicate with its respective browser and executes the commands by interpreting Json which It received on the browser.
-	• Browser Driver receives responses back from the browser and it sends Json response back to Client.
+* After you trigger the Test, complete Selenium code (Client) which we have written will be converted to Json format
+* Generated Json is sent to Browser Driver (Server) through http Protocol
+* Note: Each browser contains a separate browser driver
+* Browser drivers communicate with its respective browser and executes the commands by interpreting Json which It received on the browser.
+* Browser Driver receives responses back from the browser and it sends Json response back to Client.
 
 
 Note : crtl + shift + f is used to format the code in eclipse
 
 ## Selectors/Locators
-ID
-Xpath
-CSS Selector
-name
-Class Name
-Tag Name
-Link Text
-Partial Link Text
+* ID
+* Xpath
+* CSS Selector
+* name
+* Class Name
+* Tag Name
+* Link Text
+* Partial Link Text
 
 < input type="text" placeholder="Username" id="inputUsername" 
 
@@ -118,11 +118,13 @@ Need to switch the driver to alerts to perform various fuctions on it like accep
 
 ### WAITS/SYNCRONISATION in Selenium
 Implicit Wait - Its is defined globally i.e for entire test case [performance issues get ignored in this]
-1. driver.manage.timeouts().implicityWait(Duration.ofSeconds(5));
+
+    driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(4));
 
 Explicit Wait - specific to particular locator
-2. WebDriverWait w = new WebDriverWait(driver, Duration.ofSeconds(5));
-   w.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.className(null)));
+
+    WebDriverWait w = new WebDriverWait(driver, Duration.ofSeconds(5));
+    w.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.className(null)));
 
 Fluent Wait -- it anotjer explicit wait mechnism
 
