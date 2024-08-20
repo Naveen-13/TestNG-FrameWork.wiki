@@ -222,22 +222,27 @@ driver.manage().deleteCookieName("fsufsfjk");
 		FileUtils.copyFile(source, file);
 
 ### Q: How to validate Broken link
+    public class BLTest {
+	    @Test
+	    public void test1() throws MalformedURLException, IOException {
+		SoftAssert check = new SoftAssert();
+		WebDriver driver = new ChromeDriver();
+		driver.get("https://rahulshettyacademy.com/AutomationPractice/");
+		List<WebElement> urls = driver.findElements(By.xpath("//li[@class='gf-li']/a"));
 
- ```public static void main(String[] args) throws MalformedURLException, IOException {
-        WebDriverManager.chromiumdriver().setup();
-        WebDriver driver = new ChromeDriver();
-        SoftAssert a = new SoftAssert();
-        driver.get("https://rahulshettyacademy.com/AutomationPractice/");
-        List<WebElement> links = driver.findElements(By.xpath("//li[@class='gf-li']/a"));
-        for(WebElement link : links){
-            String url = link.getAttribute("href");
-            HttpURLConnection conn = (HttpURLConnection)new URL(url).openConnection();
-            conn.setRequestMethod("HEAD");
-            conn.connect();
-            int code = conn.getResponseCode();
-            a.assertTrue(code<400, "The Broken link is : " + link.getText() + " with response code " + code);    
-        }
-        a.assertAll(); // This is important for softAssert
+		for (WebElement url : urls) {
+			String link = url.getAttribute("href");
+			HttpURLConnection connect = (HttpURLConnection) new URL(link).openConnection();
+			connect.setRequestMethod("HEAD");
+			connect.connect();
+			int responeCode = connect.getResponseCode();
+			check.assertTrue(responeCode<400, "The broken link is " + url.getText());
+		}
+		check.assertAll(); //This is important for softAssert
+
+	}
+}
+
 
 ## TestNG: is a testing framework
 TestNG is a testing framework primarily used for Java applications. It stands for "Test Next Generation".
