@@ -137,7 +137,7 @@ NOTE: keyboard events can also be send via sendkeys function e.g
 
 `driver.findElements(By.xpath("//div[@id='gf-BIG']//td[1]//a")).get(i).sendKeys(Keys.CONTROL, Keys.ENTER); (no need of action class)`
 
-`driver.get("https://www.amazon.in/");`
+                driver.get("https://www.amazon.in/");
 
 		Actions a = new Actions(driver);
 
