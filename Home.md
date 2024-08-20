@@ -71,21 +71,14 @@ tagName[id*="------"];                   use star
 To check css in console use= $("#um-si-label") 
 
 Xpath Selector:
-Generic syntax -- //TagName[@attribute='value']
-
-Index syntax -- //TagName[@attribute='value'][indexValue]
-
-Parent to child -- //ParentTagName/childTagName
-
-Regular Expression(Partial text) -- //TagName[contains(@Attribute,'value')]
-
-Based on text -- //TagName[text()='textValue']         we can also put * in place of tagname means any tagname  ---Try not to use this as text gets changed in web
-
-Travelling from child to sibling -- //tagname/div[1]/following-sibling::tagname[1]
-
-Travelling from child to parent -- //taganame/div/button[1]/parent::tagnameofparent
-
-Flipkart xpath : //span[text()="40% off"]/ancestor::div[@class="_3pLy-c row"]//*[contains(text(),"REDMI")]
+* Generic syntax -- //TagName[@attribute='value']
+* Index syntax -- //TagName[@attribute='value'][indexValue]
+* Parent to child -- //ParentTagName/childTagName
+* Regular Expression(Partial text) -- //TagName[contains(@Attribute,'value')]
+* Based on text -- //TagName[text()='textValue']         we can also put * in place of tagname means any tagname 
+* Travelling from child to sibling -- //tagname/div[1]/following-sibling::tagname[1]
+* Travelling from child to parent -- //taganame/div/button[1]/parent::tagnameofparent
+* Flipkart xpath : //span[text()="40% off"]/ancestor::div[@class="_3pLy-c row"]//*[contains(text(),"REDMI")]
 
 To check Xpath in console use=  $x("//*[contains(text(),'Contact Us')]")
 
