@@ -297,7 +297,7 @@ Right click the project > select TestNG > convert to TestNG
 Suite > test > class
 Note: we can create one more test set in test block but withtin the suite which will contain other class
 
-TESTNG FILE DETAILS
+**TESTNG FILE DETAILS**
 
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
@@ -317,13 +317,14 @@ TESTNG FILE DETAILS
 
 </suite> <!-- Suite -->
 
-<test> XML tag is used to create the test module which then contains the classes, packages to define. The thread-count="5" means that how many parallel threads will be used to execute the tests within that specific <test> tag or context.
+* <test> XML tag is used to create the test module which then contains the classes, packages to define. The thread-count="5" means that how many parallel threads will be used to execute the tests within that specific <test> tag or context.
 
-<class> xml tag is used to give the class name which we want to run
+* <class> xml tag is used to give the class name which we want to run
 
 To run the tests in parallel give parallel="tests" attribute on suites line we can methods 
 
-Excluding and including particular method from a class file
+**Excluding and including particular method from a class file**
+
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 
@@ -350,7 +351,7 @@ Excluding and including particular method from a class file
 
 </suite> 
 
-Running all testcases using pacakage level
+**Running all testcases using pacakage level**
 
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
@@ -363,27 +364,28 @@ Running all testcases using pacakage level
   </test> 
 </suite> 
 
-Grouping in TestNG 
+**Grouping in TestNG **
 
-@Test(groups = {"Error Handling"})
-public void loginError() {
-[landingPage.loginApplication("naveen@gfffmail.com](mailto:landingPage.loginApplication()", "Naveen@9797");
-Assert.assertEquals("Incorrect email or password.", landingPage.errormessageText());
-}
+    @Test(groups = {"Error Handling"})
+    public void loginError() {
+    [landingPage.loginApplication("naveen@gfffmail.com](mailto:landingPage.loginApplication()", "Naveen@9797");
+    Assert.assertEquals("Incorrect email or password.", landingPage.errormessageText());
+    }
 
-XML Syntax for the groups
-<suite name="Suite">
-<groups>
-<run>
-<include name="Error Handling"></include>
-</run>
-</groups>
-<test thread-count="5" name="Test">
-<classes>
-<class name="FrameWork.tests.ErrorValidation"/>
-</classes>
-</test> <!-- Test -->
-</suite> <!-- Suite -->
+**XML Syntax for the groups**
+
+`<suite name="Suite">`
+`<groups>`
+`<run>`
+`<include name="Error Handling"></include>`
+`</run>`
+`</groups>`
+`<test thread-count="5" name="Test">`
+`<classes>`
+`<class name="FrameWork.tests.ErrorValidation"/>`
+`</classes>`
+`</test> <!-- Test -->`
+`</suite> <!-- Suite -->`
 
 Note: After adding the groups tag to method and providing it on the XML file the test does not run as the before and after method does not contains groups and they won't run and if we want to run particular method always without adding it on any group then we need to mention
 @AfterMethod(alwaysRun = true)
