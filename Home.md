@@ -148,15 +148,15 @@ NOTE: keyboard events can also be send via sendkeys function e.g
     a.moveToElement(driver.findElement(By.id("nav-link-accountList"))).contextClick().build().perform();  [To perform right click]`
 
 ### Window Handles:
-Set<String> windows = driver.getWindowHandles();
-		Iterator<String> it = windows.iterator();
-		String parentId = it.next();
-		String childId = it.next();
-		driver.switchTo().window(childId);
+    Set<String> windows = driver.getWindowHandles();
+    Iterator<String> it = windows.iterator();
+    String parentId = it.next();
+    String childId = it.next();
+    driver.switchTo().window(childId);
 		
 ### Frames
 HTML frames are used to divide your browser window into multiple sections where each section can load a separate HTML document.
-driver.switchTo().frame(driver.findElement(By.className("demo-frame")));
+    driver.switchTo().frame(driver.findElement(By.className("demo-frame")));
 
 Tell me challenge faced by u and how u solved it?
 
@@ -183,7 +183,7 @@ CALENDER PROBLEM ON HOLD -- TRY TO SOLVE IT ON spicejett website  -- section 11
 
 Scrolling handle via selenium:
 We need to use the javascriptExecutor to perform scrolling
-public static void main(String[] args) {
+    public static void main(String[] args) {
 		WebDriverManager.chromedriver().setup();
 		WebDriver driver = new ChromeDriver();
 		driver.get("https://rahulshettyacademy.com/AutomationPractice/");
@@ -214,16 +214,16 @@ How to delete cookies from browser
 driver.manage().deleteAllCookies();
 driver.manage().deleteCookieName("fsufsfjk");
 
-Screenshot:
+### Screenshot:
 
-TakesScreenshot ts = (TakesScreenshot) driver;
+    TakesScreenshot ts = (TakesScreenshot) driver;
 		File source = ts.getScreenshotAs(OutputType.FILE);
 		File file = new File((System.getProperty("user.dir")) + "//reports//" + testCaseName + ".png");
 		FileUtils.copyFile(source, file);
 
-Q: How to validate Broken link(link with status code > 400).
+### Q: How to validate Broken link
 
- public static void main(String[] args) throws MalformedURLException, IOException {
+ ```public static void main(String[] args) throws MalformedURLException, IOException {
         WebDriverManager.chromiumdriver().setup();
         WebDriver driver = new ChromeDriver();
         SoftAssert a = new SoftAssert();
@@ -239,8 +239,7 @@ Q: How to validate Broken link(link with status code > 400).
         }
         a.assertAll(); // This is important for softAssert
 
-
-TestNG: is a testing framework
+## TestNG: is a testing framework
 TestNG is a testing framework primarily used for Java applications. It stands for "Test Next Generation".
 Also we don’t need main method of java to run our code. we can put all our code in one method and give the testng annotation to it
 Syntax:
