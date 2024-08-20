@@ -117,16 +117,16 @@ Need to switch the driver to alerts to perform various fuctions on it like accep
 //h4[contains(text(),'Cucumber')]/ancestor::div[@class='product']//*[text()='ADD TO CART']
 
 ### WAITS/SYNCRONISATION in Selenium
-Implicit Wait - Its is defined globally i.e for entire test case [performance issues get ignored in this]
+**Implicit Wait** - Its is defined globally i.e for entire test case [performance issues get ignored in this]
 
     driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(4));
 
-Explicit Wait - specific to particular locator
+**Explicit Wait** - specific to particular locator
 
     WebDriverWait w = new WebDriverWait(driver, Duration.ofSeconds(5));
     w.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.className(null)));
 
-Fluent Wait -- it anotjer explicit wait mechnism
+**Fluent Wait** -- it anotjer explicit wait mechnism
 
 fluent wait finds the web element repeadtely at regular interval of time
 
@@ -158,6 +158,7 @@ NOTE: keyboard events can also be send via sendkeys function e.g
 		
 ### Frames
 HTML frames are used to divide your browser window into multiple sections where each section can load a separate HTML document.
+
     driver.switchTo().frame(driver.findElement(By.className("demo-frame")));
 
 Tell me challenge faced by u and how u solved it?
@@ -259,35 +260,35 @@ public class AppTest
     }
 }
 
-Features of TestNG:
-Integration:
-Parameterization:
-Annotations-Based Testing:
-Flexible Test Configuration:
-Reporting:
-Parallel Execution:
-Dependency Management:
+### Features of TestNG:
+* Integration:
+* Parameterization:
+* Annotations-Based Testing:
+* Flexible Test Configuration:
+* Reporting:
+* Parallel Execution:
+* Dependency Management:
 
-Annotations in TestNG:
+### Annotations in TestNG:
+
 @FindBy annotations are used to locate web elements by different locators (such as id, xpath, cssSelector, etc.).
 
-@FindBy(css=".action__submit")
-WebElement submitbuttonElement;
+    @FindBy(css=".action__submit")
+    WebElement submitbuttonElement;
 
-BeforeTest - will execute before the test set
-AfterTest
+    BeforeTest - will execute before the test set
+    AfterTest
 
-BeforeSuite - will execute before the test suite
-AfterSuite
+    BeforeSuite - will execute before the test suite
+    AfterSuite
 
-BeforeMethod - will execute before every test method present in that class
-AfterMethod
+    BeforeMethod - will execute before every test method present in that class
+    AfterMethod
 
-BeforeClass - will execute will before that class
-AfterClass
+    BeforeClass - will execute will before that class
+    AfterClass
 
-
-
+### TestNG XML file
 
 How to create TestNG xml file
 Right click the project > select TestNG > convert to TestNG
