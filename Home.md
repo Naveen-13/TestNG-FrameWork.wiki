@@ -416,17 +416,19 @@ Note: After adding the groups tag to method and providing it on the XML file the
 > @Test(timeOut=4000)
 
 
-Global Properties:
-We can define the some global properties in one file and get the data from it and use it in our test class
-For this the file extension should be ".properties". Now to use the file we use the Properties class
+### Global Properties:
 
-Properties prop = new Properties();
-FileInputStream fis = new FileInputStream(
-System.getProperty("user.dir") + "[\\src\\main\\java\\FrameWork\\resources\\GlobalData.properties](file://src/main/java/FrameWork/resources/GlobalData.properties)");
-prop.load(fis);
-String browserName = prop.getProperty("browser");
+We can define the some global properties in one file and get the data from it and use it in our test class. For this the file extension should be ".properties". Now to use the file we use the Properties class
 
-Details about the System.getProperty()
+    Properties prop = new Properties();
+    FileInputStream fis = new FileInputStream(
+    System.getProperty("user.dir") + "[\\src\\main\\java\\FrameWork\\resources\\GlobalData.properties] 
+    (file://src/main/java/FrameWork/resources/GlobalData.properties)");
+    prop.load(fis);
+    String browserName = prop.getProperty("browser");
+
+### Details about the System.getProperty()
+
 In Java, System.getProperty() is a method used to retrieve system properties. It allows you to access system-related information such as operating system details, environment variables, and Java Virtual Machine (JVM) configuration.
  
 When you call System.getProperty("propertyName"), you provide the name of the property you want to access. For example:
@@ -435,14 +437,14 @@ String osName = System.getProperty("os.name");
  
 The getProperty() method returns a String value associated with the specified property name. Some common properties include:
  
-"java.version": Retrieves the version of the Java runtime.
-"os.name": Fetches the name of the operating system.
-"user.home": Provides the user's home directory.
-"user.dir": Retrieves the current working directory.
-These properties can vary depending on the system and environment where the Java program is running. The method is helpful when you need to access specific system-related information within your Java application.
+* "java.version": Retrieves the version of the Java runtime.
+* "os.name": Fetches the name of the operating system.
+* "user.home": Provides the user's home directory.
+* "user.dir": Retrieves the current working directory.
+* These properties can vary depending on the system and environment where the Java program is running. The method is helpful when you need to access specific system-related information within your Java application.
 
 
-Driving the data from the json file using the Data Providers:
+### Driving the data from the json file using the Data Providers:
 
 Step 1: Create the json file (fileName.json)
 	
@@ -499,7 +501,8 @@ MyCart mycart = productcatalogue.addProductToCart(input.get("product"));
 
 
 
-Impelmenting the ExtentReport in TestNG Framework and adding Screenshot when Test fails
+### Impelmenting the ExtentReport in TestNG Framework and adding Screenshot when Test fails
+
 Step 1: (First add the ExtendReport) Dependency.
 Creating the ExtendSparkReported class object which is used to config our report. 
 
