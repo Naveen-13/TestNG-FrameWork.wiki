@@ -208,7 +208,7 @@ Step 1: Create the json file (fileName.json)
 	
 Step 2:Reading the Json data.First we need to convert json into String then to HashMap
 
-public List<HashMap<String, String>> getJsonData() throws IOException {
+    public List<HashMap<String, String>> getJsonData() throws IOException {
         //Reading the file to String 
         File file = new File(System.getProperty("user.dir") + "[\\src\\test\\java\\FrameWork\\data\\data.json](file://src/test/java/FrameWork/data/data.json)");
         String jsonContent = FileUtils.readFileToString(file, StandardCharsets.UTF_8);
@@ -235,13 +235,13 @@ Note: The Object is a return type and is generic we can also use String here, []
 
 Step 4: catching the DataProvider in our Test
 
-@Test(dataProvider = "getData")
+    @Test(dataProvider = "getData")
     public void alone(HashMap<String, String> input) throws InterruptedException, IOException {
 
-String countryName = "India";        
-ProductCatalogue productcatalogue = landingPage.loginApplication(input.get("email"),input.get("password"));
-productcatalogue.getProductList();
-MyCart mycart = productcatalogue.addProductToCart(input.get("product"));
+    String countryName = "India";        
+    ProductCatalogue productcatalogue = landingPage.loginApplication(input.get("email"),input.get("password"));
+    productcatalogue.getProductList();
+    MyCart mycart = productcatalogue.addProductToCart(input.get("product"));
 
 
 
