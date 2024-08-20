@@ -39,38 +39,38 @@ Note : crtl + shift + f is used to format the code in eclipse
 * Link Text
 * Partial Link Text
 
-< input type="text" placeholder="Username" id="inputUsername" 
+    < input type="text" placeholder="Username" id="inputUsername" 
 
-input --- tag name
-Red ----  Attribute
-Green --- Atrribute associated value
+    input --- tag name
+    Red ----  Attribute
+    Green --- Atrribute associated value
 
 Rule of HTML
-If the atrribute is a meaning anchor tag it means it is link
+If the atrribute is "a" meaning anchor tag it means it is link.
 
-driver.findElements(By.xpath("//h4[@class='product-name']"));  ---- This Whole is called Web Element
-By.xpath("//h4[@class='product-name']"))   --- is locator
+    driver.findElements(By.xpath("//h4[@class='product-name']"));  ---- This Whole is called Web Element
+    By.xpath("//h4[@class='product-name']"))   --- is locator
 
-CSS NOTE: Absolute path start from the top of html and start with the signgle slash and relative xpath starts from middle of code and with double slash
+_NOTE: Absolute path start from the top of html and start with the single slash and relative XPath starts from middle of code and with double slash_
 
-Verify the custumized css/xpath in console
+**Verify the custumized css/xpath in console**
+
 For CSS --- $('csspath')
-For xpath -- $x('//TagName[@attribute="value"]')                    General note-- U can put single quote again in single qoute
+For xpath -- $x('//TagName[@attribute="value"]')    General note-- U can put single quote again in single qoute
 
-Selector:
-From class name --- tagname.ClassName      also if we have multiple class names then remove the spaces and add dot e.g  .class1.class2.class3
-From ID ----  tagname#ID
-Generic syntax ---  TagName[attribute='value']
-Index syntax -- TagName[attribute='value']:nth-child(indexValue)
-Parent to child -- ParentTagName  childTagName
-Regular Expression(Partial text) -- TagName[attribute*='value']
+**CSS Selector:**
+
+* From class name --- tagname.ClassName      also if we have multiple class names then remove the spaces and add dot e.g  .class1.class2.class3
+* From ID ----  tagname#ID
+* Generic syntax ---  TagName[attribute='value']
+* Index syntax -- TagName[attribute='value']:nth-child(indexValue)
+* Parent to child -- ParentTagName  childTagName
+* Regular Expression(Partial text) -- TagName[attribute*='value']
 
 if any attribute value is too big then use
 tagName[id*="------"];                   use star
 
-To check css in console use= $("#um-si-label") 
-
-Xpath Selector:
+**Xpath Selector:**
 * Generic syntax -- //TagName[@attribute='value']
 * Index syntax -- //TagName[@attribute='value'][indexValue]
 * Parent to child -- //ParentTagName/childTagName
