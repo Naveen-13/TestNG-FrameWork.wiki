@@ -1,4 +1,4 @@
-Welcome to the TestNG-FrameWork wiki!
+# Selenium basics
 
 Maven-archetype-quickstart
 Selenium Features:
@@ -9,12 +9,12 @@ Selenium Features:
 	• It can be coded in - java, C#, python, javascript, php, ruby
 
 WebDriver driver = new ChromeDriver();
+
 ChromeDriver() is a  constructor of ChromeDriver class which is implementing the WebDriver interface, driver is a local variable, new keyword is used to create the object.
 WebDriver driver = new ChromeDriver();
 
 
 Q: Difference between Selenium and Webdriver?
-
 Webdriver is a interface, ChromeDriver is class
 so when we write WebDriver driver = new ChromeDriver();
 it means ChromeDriver(); is implementing the Webdriver interface
@@ -29,7 +29,7 @@ Selenium Webdriver Architecture:
 
 Note : crtl + shift + f is used to format the code in eclipse
 
-Q: How many ways/locators are present in selenium.
+## Selectors/Locators
 ID
 Xpath
 CSS Selector
