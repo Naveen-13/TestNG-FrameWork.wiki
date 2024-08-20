@@ -124,13 +124,14 @@ Need to switch the driver to alerts to perform various fuctions on it like accep
 //h4[contains(text(),'Cucumber')]/ancestor::div[@class='product']//*[text()='ADD TO CART']
 
 ### WAITS/SYNCRONISATION in Selenium
-	1. Implicit Wait - Its is defined globally i.e for entire test case [performance issues get ignored in this]
-driver.manage.timeouts().implicityWait(Duration.ofSeconds(5));
+Implicit Wait - Its is defined globally i.e for entire test case [performance issues get ignored in this]
+1. driver.manage.timeouts().implicityWait(Duration.ofSeconds(5));
 
-	2. Explicit Wait - specific to particular locator
-WebDriverWait w = new WebDriverWait(driver, Duration.ofSeconds(5));
-		w.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.className(null)));
-	3. Fluent Wait -- it anotjer explicit wait mechnism
+Explicit Wait - specific to particular locator
+2. WebDriverWait w = new WebDriverWait(driver, Duration.ofSeconds(5));
+   w.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.className(null)));
+
+Fluent Wait -- it anotjer explicit wait mechnism
 
 fluent wait finds the web element repeadtely at regular interval of time
 
