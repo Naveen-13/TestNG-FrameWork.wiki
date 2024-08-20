@@ -298,6 +298,7 @@ Suite > test > class
 Note: we can create one more test set in test block but withtin the suite which will contain other class
 
 TESTNG FILE DETAILS
+
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite parallel="tests" name="Suite">
