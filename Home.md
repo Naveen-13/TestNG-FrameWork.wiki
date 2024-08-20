@@ -130,17 +130,17 @@ fluent wait finds the web element repeadtely at regular interval of time
 
 
 ### Action Class 
-It is used to perform mouse and keyboard action  [build and perform is important in this]
+It is used to perform mouse and keyboard action (NOTE: build and perform is important in this)
 we can also perform drag and drop using this
 
 NOTE: keyboard events can also be send via sendkeys function e.g
-driver.findElements(By.xpath("//div[@id='gf-BIG']//td[1]//a")).get(i).sendKeys(Keys.CONTROL, Keys.ENTER);  -- no need of action class
 
+`driver.findElements(By.xpath("//div[@id='gf-BIG']//td[1]//a")).get(i).sendKeys(Keys.CONTROL, Keys.ENTER);  -- no need of action class
 driver.get("https://www.amazon.in/");
 		Actions a = new Actions(driver);
 		a.moveToElement(driver.findElement(By.id("twotabsearchtextbox"))).click().keyDown(Keys.SHIFT).sendKeys("hello").build().perform();
 		a.moveToElement(driver.findElement(By.id("nav-link-accountList"))).build().perform();
-		a.moveToElement(driver.findElement(By.id("nav-link-accountList"))).contextClick().build().perform();  [To perform right click]
+		a.moveToElement(driver.findElement(By.id("nav-link-accountList"))).contextClick().build().perform();  [To perform right click]`
 
 ### Window Handles:
 Set<String> windows = driver.getWindowHandles();
