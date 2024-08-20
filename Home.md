@@ -161,10 +161,10 @@ HTML frames are used to divide your browser window into multiple sections where 
 driver.switchTo().frame(driver.findElement(By.className("demo-frame")));
 
 Tell me challenge faced by u and how u solved it?
+
 driver.get("https://rahulshettyacademy.com/AutomationPractice/");
 		System.out.println(driver.findElements(By.tagName("a")).size());
 		int linkCount = driver.findElements(By.xpath("//div[@id='gf-BIG']//td[1]//a")).size();
-		
 		for(int i=1; i<linkCount; i++) {
 			driver.findElements(By.xpath("//div[@id='gf-BIG']//td[1]//a")).get(i).sendKeys(Keys.CONTROL, Keys.ENTER);   //How to open multiple links in //differnt tabs
 		}
