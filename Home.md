@@ -164,59 +164,68 @@ HTML frames are used to divide your browser window into multiple sections where 
 
 Tell me challenge faced by u and how u solved it?
 
-                `driver.get("https://rahulshettyacademy.com/AutomationPractice/");`
-		`System.out.println(driver.findElements(By.tagName("a")).size());`
-		`int linkCount = driver.findElements(By.xpath("//div[@id='gf-BIG']//td[1]//a")).size();`
-		`for(int i=1; i<linkCount; i++) {`
-			`driver.findElements(By.xpath("//div[@id='gf-BIG']//td[1]//a")).get(i).sendKeys(Keys.CONTROL, Keys.ENTER);   //How to open multiple links in //differnt tabs`
-		`}`
-		`Set<String> windows = driver.getWindowHandles();`
-		`Iterator<String> it = windows.iterator();`
-		`String parentId = it.next();`
-		
-		`while(it.hasNext()) {`
-			`driver.switchTo().window(it.next());`
-			`System.out.println(driver.getTitle());`
-		`}`
-		`Thread.sleep(5000);`
-		`driver.switchTo().window(parentId);  // this is did to again move to parent link`
-		`driver.findElement(By.id("autocomplete")).sendKeys("hhhh");   //performing action on parent link just to validate  `
-		
-	`}`
-CALENDER PROBLEM ON HOLD -- TRY TO SOLVE IT ON spicejett website  -- section 11
-
-Scrolling handle via selenium:
-We need to use the javascriptExecutor to perform scrolling
-    public static void main(String[] args) {
-		WebDriverManager.chromedriver().setup();
+    public class ClassName {
+	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();
 		driver.get("https://rahulshettyacademy.com/AutomationPractice/");
-		JavascriptExecutor js = (JavascriptExecutor)driver;
-		js.executeScript("window.scrollBy(0, 500)");    //this is used to scroll browser
-		js.executeScript("document.querySelector('.tableFixHead').scrollTop=5000");  //used to scroll particular table with CSS .tableFixHead
+		System.out.println(driver.findElements(By.tagName("a")).size());
+		int linkCount = driver.findElements(By.xpath("//div[@id='gf-BIG']//td[1]//a")).size();
+		for (int i = 1; i < linkCount; i++) {
+			//to open link in differnet tab
+			driver.findElements(By.xpath("//div[@id='gf-BIG']//td[1]//a")).get(i).sendKeys(Keys.CONTROL, Keys.ENTER);
+		}
+		Set<String> windows = driver.getWindowHandles();
+		Iterator<String> it = windows.iterator();
+		String parentId = it.next();
+
+		while (it.hasNext()) {
+			driver.switchTo().window(it.next());
+			System.out.println(driver.getTitle());
+		}
+		driver.switchTo().window(parentId); // this is to move to parent link
+		driver.findElement(By.id("autocomplete")).sendKeys("hhhh"); // performing action on parent link just to validate
+
 	}
+    }
 
-}
+               
+CALENDER PROBLEM ON HOLD -- TRY TO SOLVE IT ON spicejett website  -- section 11
+
+**Scrolling handle via selenium:**
+
+We need to use the javascriptExecutor to perform scrolling
+
+    public class ClassName {
+	public static void main(String[] args) {
+		WebDriver driver = new ChromeDriver();
+		driver.get("https://rahulshettyacademy.com/AutomationPractice/");
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		js.executeScript("window.scrollBy(0, 500)");
+		js.executeScript("document.querySelector('.tableFixHead').scrollTop=5000");
+
+	}
+    }
 
 
-Handling HTTPS certifications in Automated browsers
+**Handling HTTPS certifications in Automated browsers**
+
 This can be done by using the ChromeOptions class and the reference name has to be passed as an argument to the ChromeDriver object
 
-public class SSLCetificateHandle {
-
+    public class ClassName {
 	public static void main(String[] args) {
 		ChromeOptions options = new ChromeOptions();
 		options.setAcceptInsecureCerts(true);
-		WebDriverManager.chromedriver().setup();
 		WebDriver driver = new ChromeDriver(options);
 		driver.get("https://expired.badssl.com/");
 		System.out.println(driver.getTitle());
-	}
-}
 
-How to delete cookies from browser
-driver.manage().deleteAllCookies();
-driver.manage().deleteCookieName("fsufsfjk");
+	}
+    }
+
+**How to delete cookies from browser**
+
+    driver.manage().deleteAllCookies();
+    driver.manage().deleteCookieName("fsufsfjk");
 
 ### Screenshot:
 
