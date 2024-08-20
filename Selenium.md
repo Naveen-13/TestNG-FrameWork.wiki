@@ -254,4 +254,53 @@ This can be done by using the ChromeOptions class and the reference name has to 
 		check.assertAll(); //This is important for softAssert
 
 	}
-}
+    }
+
+### EXCEl Data Driven Testing
+
+Dependency Needed:
+
+<dependency>
+<groupId>org.apache.poi</groupId>
+<artifactId>poi-ooxml</artifactId>
+<version>5.2.4</version>
+</dependency>
+<!-- https://mvnrepository.com/artifact/org.apache.poi/poi -->
+<dependency>
+<groupId>org.apache.poi</groupId>
+<artifactId>poi</artifactId>
+<version>5.2.5</version>
+</dependency>
+
+We will use data providers with the excel cuz it will run the testcase for each data set and give the report for each data set
+
+    public class User {
+	DataFormatter formatter = new DataFormatter();
+	@Test(dataProvider="datadriven")
+	public void method1(String name, String email, String gender, String depatment) {
+		System.out.println(name+email+gender+depatment);
+	}
+	
+	@DataProvider(name="datadriven")
+	public Object[][] method() throws IOException {
+		FileInputStream file = new FileInputStream("N:\\Book1.xlsx");
+		XSSFWorkbook wb = new XSSFWorkbook(file);
+		XSSFSheet sheet = wb.getSheetAt(0);
+		int rowCount = sheet.getPhysicalNumberOfRows();
+		//getting the column count
+		XSSFRow row = sheet.getRow(0);
+		int cellCount = row.getLastCellNum();
+		//Storing the data in multi-dimentional array
+		Object data[][] = new Object[rowCount-1][cellCount];
+		for(int i=0; i<rowCount-1; i++) {
+			row = sheet.getRow(i+1);
+			for(int j=0; j<cellCount; j++) {
+				XSSFCell cell = row.getCell(j);
+				data[i][j] = formatter.formatCellValue(cell);
+			}
+		}
+		return data;
+	}
+    }
+
+_Note: we used dataformatter cuz while retrieving the data from excel the datatype can be string, int etc but when we are catching the data in our method it need to be desired which we have mentioned in method arguments. So it will format it into desired one._
