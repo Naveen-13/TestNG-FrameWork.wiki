@@ -56,6 +56,7 @@ _NOTE: Absolute path start from the top of html and start with the single slash 
 **Verify the custumized css/xpath in console**
 
 For CSS --- $('csspath')
+
 For xpath -- $x('//TagName[@attribute="value"]')    General note-- U can put single quote again in single qoute
 
 **CSS Selector:**
