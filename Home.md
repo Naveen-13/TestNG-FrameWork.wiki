@@ -97,10 +97,9 @@ We can also provide the one space and then // for the child xpath e.g //parentTa
 # Selenium Concepts:
 
 ### TestNG Assertion:
-ASSERTIONS: [it is from TestNG]
-Assert.assertFalse();
-Assert.assertEquals(actual, Excepted);
-Assert.assertEquals(actual text, "expected");
+* Assert.assertFalse();
+* Assert.assertEquals(actual, Excepted);
+* Assert.assertEquals(actual text, "expected");
 
 ### Browser Navigation and Properties:
 driver.manage().window().maximize();     --- to maximize to window
