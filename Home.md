@@ -94,35 +94,37 @@ To check Xpath in console use=  $x("//*[contains(text(),'Contact Us')]")
 We can also provide the one space and then // for the child xpath e.g //parentTag[@attribute,'value']  //childTag[---]
 
 
+# Selenium Concepts:
 
-TestNG Assertion:
+### TestNG Assertion:
 ASSERTIONS: [it is from TestNG]
 Assert.assertFalse();
 Assert.assertEquals(actual, Excepted);
 Assert.assertEquals(actual text, "expected");
 
-Browser Navigation and Properties:
+### Browser Navigation and Properties:
 driver.manage().window().maximize();     --- to maximize to window
 driver.navigate().to("URL");             --  to open another link while on selenium
 driver.navigate().back();
 driver.navigate().forward();
 
 
-DROPDOWNS:
-Static Dropdown: if tagname is "Select" it means it's a static dropdown
+### DROPDOWNS:
+Static Dropdown: 
+if tagname is "Select" it means it's a static dropdown
 
 Select dropdown = new Select(give the webelement/location of dropdown);
 dropdown.select ---there are many methods by which we can select
 
 
-HANDLING JAVA ALERTS:
+### HANDLING JAVA ALERTS:
 driver.switchTo().alert().accept();
 
 Need to switch the driver to alerts to perform various fuctions on it like accept, dissmiss, getText();
 
 //h4[contains(text(),'Cucumber')]/ancestor::div[@class='product']//*[text()='ADD TO CART']
 
-WAITS/SYNCRONISATION in Selenium
+### WAITS/SYNCRONISATION in Selenium
 	1. Implicit Wait - Its is defined globally i.e for entire test case [performance issues get ignored in this]
 driver.manage.timeouts().implicityWait(Duration.ofSeconds(5));
 
@@ -134,7 +136,8 @@ WebDriverWait w = new WebDriverWait(driver, Duration.ofSeconds(5));
 fluent wait finds the web element repeadtely at regular interval of time
 
 
-Action Class - It is used to perform mouse and keyboard action  [build and perform is important in this]
+### Action Class 
+It is used to perform mouse and keyboard action  [build and perform is important in this]
 we can also perform drag and drop using this
 
 NOTE: keyboard events can also be send via sendkeys function e.g
@@ -146,14 +149,15 @@ driver.get("https://www.amazon.in/");
 		a.moveToElement(driver.findElement(By.id("nav-link-accountList"))).build().perform();
 		a.moveToElement(driver.findElement(By.id("nav-link-accountList"))).contextClick().build().perform();  [To perform right click]
 
-Window Handles:
+### Window Handles:
 Set<String> windows = driver.getWindowHandles();
 		Iterator<String> it = windows.iterator();
 		String parentId = it.next();
 		String childId = it.next();
 		driver.switchTo().window(childId);
 		
-Frames : HTML frames are used to divide your browser window into multiple sections where each section can load a separate HTML document.
+### Frames
+HTML frames are used to divide your browser window into multiple sections where each section can load a separate HTML document.
 driver.switchTo().frame(driver.findElement(By.className("demo-frame")));
 
 Tell me challenge faced by u and how u solved it?
