@@ -364,6 +364,7 @@ To run the tests in parallel give parallel="tests" attribute on suites line we c
   </test> 
 </suite> 
 
+
 **Grouping in TestNG **
 
     @Test(groups = {"Error Handling"})
@@ -374,33 +375,36 @@ To run the tests in parallel give parallel="tests" attribute on suites line we c
 
 **XML Syntax for the groups**
 
-`<suite name="Suite">`
-`<groups>`
-`<run>`
-`<include name="Error Handling"></include>`
-`</run>`
-`</groups>`
-`<test thread-count="5" name="Test">`
-`<classes>`
-`<class name="FrameWork.tests.ErrorValidation"/>`
-`</classes>`
-`</test> <!-- Test -->`
-`</suite> <!-- Suite -->`
+    <suite name="Suite">
+    <groups>
+    <run>
+    <include name="Error Handling"></include>
+    </run>
+    </groups>
+    <test thread-count="5" name="Test">
+    <classes>
+    <class name="FrameWork.tests.ErrorValidation"/>
+    </classes>
+    </test> <!-- Test -->
+    </suite> <!-- Suite -->
 
 Note: After adding the groups tag to method and providing it on the XML file the test does not run as the before and after method does not contains groups and they won't run and if we want to run particular method always without adding it on any group then we need to mention
-@AfterMethod(alwaysRun = true)
-public void tearDown() {
-driver.quit();
-}
-Annotation Helper Attribute
-If we want one method to excute before the otehr one the we can use dependsOnMethods
-@Test(dependsOnMethods= {"MethodName","Method2"})
 
-if we want to skip particular test method then we can use enabled=false
-@Test(enabled=false)
+    @AfterMethod(alwaysRun = true)
+    public void tearDown() {
+    driver.quit();
+   }
 
-if we want to wait particular method to excute before it throws the error
-@Test(timeOut=4000)
+**Annotation Helper Attribute**
+
+* If we want one method to execute before the other one the we can use dependsOnMethods
+> @Test(dependsOnMethods= {"MethodName","Method2"})
+
+* if we want to skip particular test method then we can use enabled=false
+> @Test(enabled=false)
+
+* if we want to wait particular method to excute before it throws the error
+> @Test(timeOut=4000)
 
 
 Global Properties:
