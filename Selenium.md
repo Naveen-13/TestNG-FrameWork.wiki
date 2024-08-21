@@ -29,6 +29,13 @@ Selenium Webdriver Architecture:
 
 Note : crtl + shift + f is used to format the code in eclipse
 
+## Important methods in Selenium
+    driver.getTitle()
+    driver.getCurrentUrl()
+    driver.close()
+    driver.quit()
+    driver.getpagesource() //To retrieve the current page's HTML source as a string.
+
 ## Selectors/Locators
 * ID
 * Xpath
