@@ -120,6 +120,8 @@ dropdown.select ---there are many methods by which we can select
 ### HANDLING JAVA ALERTS:
 driver.switchTo().alert().accept();
 
+driver.switchTo().alert().dismiss();
+
 Need to switch the driver to alerts to perform various fuctions on it like accept, dissmiss, getText();
 
 //h4[contains(text(),'Cucumber')]/ancestor::div[@class='product']//*[text()='ADD TO CART']
