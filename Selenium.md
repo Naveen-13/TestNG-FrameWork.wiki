@@ -136,9 +136,18 @@ Need to switch the driver to alerts to perform various fuctions on it like accep
     WebDriverWait w = new WebDriverWait(driver, Duration.ofSeconds(5));
     w.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.className(null)));
 
-**Fluent Wait** -- it anotjer explicit wait mechnism
+**Fluent Wait** -- it another explicit wait mechanism
 
-fluent wait finds the web element repeadtely at regular interval of time
+fluent wait finds the web element repeatedly at regular interval of time
+
+    Wait<WebDriver> fWait = new FluentWait<WebDriver>(driver).withTimeout(Duration.ofSeconds(30))
+				.pollingEvery(Duration.ofSeconds(3));
+		
+		fWait.until(new Function<WebDriver, WebElement>(){
+			public WebElement apply(WebDriver driver) {
+				return driver.findElement(By.id(""));
+			}
+		});
 
 
 ### Action Class 
