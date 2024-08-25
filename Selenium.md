@@ -172,6 +172,11 @@ NOTE: keyboard events can also be send via sendkeys function e.g
 
     a.moveToElement(driver.findElement(By.id("nav-link-accountList"))).contextClick().build().perform();  [To perform right click]`
 
+    Drag and Drop
+		WebElement source = null;
+		WebElement target = null;
+		a.dragAndDrop(source, target);
+
 ### Window Handles:
     Set<String> windows = driver.getWindowHandles();
     Iterator<String> it = windows.iterator();
