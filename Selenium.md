@@ -162,7 +162,11 @@ NOTE: keyboard events can also be send via sendkeys function e.g
 
     Actions a = new Actions(driver);
 
+    //to write in capital letters
     a.moveToElement(driver.findElement(By.id("twotabsearchtextbox"))).click().keyDown(Keys.SHIFT).sendKeys("hello").build().perform();
+	 
+    //use double click to select the entered text
+   a.moveToElement(driver.findElement(By.id("twotabsearchtextbox"))).click().keyDown(Keys.SHIFT).sendKeys("hello").doubleClick().build().perform();
 
     a.moveToElement(driver.findElement(By.id("nav-link-accountList"))).build().perform();
 
