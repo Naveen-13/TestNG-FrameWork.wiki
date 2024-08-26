@@ -218,7 +218,7 @@ Tell me challenge faced by u and how u solved it?
                
 CALENDER PROBLEM ON HOLD -- TRY TO SOLVE IT ON spicejett website  -- section 11
 
-**Scrolling handle via selenium:**
+### Scrolling handle via selenium:
 
 We need to use the javascriptExecutor to perform scrolling
 
