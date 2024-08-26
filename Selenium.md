@@ -227,7 +227,12 @@ We need to use the javascriptExecutor to perform scrolling
 		WebDriver driver = new ChromeDriver();
 		driver.get("https://rahulshettyacademy.com/AutomationPractice/");
 		JavascriptExecutor js = (JavascriptExecutor) driver;
+
+                //this is used to scroll the page
 		js.executeScript("window.scrollBy(0, 500)");
+
+                //document.querySelector('.tableFixHead').scrollTop=5000 is used to scroll the table present on webpage, .tableFixHead is css selector of  
+                of table, scrollTop  means scroll the table down
 		js.executeScript("document.querySelector('.tableFixHead').scrollTop=5000");
 
 	}
