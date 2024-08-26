@@ -239,14 +239,31 @@ We need to use the javascriptExecutor to perform scrolling
     }
 
 
-### Handling HTTPS certifications
+### Handling HTTPS certifications 
 
 This can be done by using the ChromeOptions class and the reference name has to be passed as an argument to the ChromeDriver object
 
     public class ClassName {
 	public static void main(String[] args) {
 		ChromeOptions options = new ChromeOptions();
+  
+                //to accept the http cert
 		options.setAcceptInsecureCerts(true);
+
+		//Setting the proxy 
+		Proxy proxy = new Proxy();
+		proxy.setHttpProxy("ipaddress:3453");
+		options.setCapability("proxy", proxy);
+		
+		//setting up the download directory
+		Map<String, Object> prefs = new HashMap<String, Object>();
+		prefs.put("download.default_directory", "/directory/path");
+		options.setExperimentalOption("prefs", prefs);
+		
+		//to disable the location, microphone etc pop-ups
+		options.setExperimentalOption("excludeSwitches",
+			     Arrays.asList("disable-popup-blocking"));
+
 		WebDriver driver = new ChromeDriver(options);
 		driver.get("https://expired.badssl.com/");
 		System.out.println(driver.getTitle());
