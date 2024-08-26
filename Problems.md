@@ -70,3 +70,28 @@ There were around 30 links in our link which we needed to validate wether they a
 	 }
 
     }
+
+
+## Calendar Problem
+	public static void main(String[] args) throws InterruptedException {
+		WebDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+		String month = "6";
+		String date = "15";
+		String year = "2027";
+		String[] expected = { month, date, year };
+		driver.get("https://rahulshettyacademy.com/seleniumPractise/#/offers");
+		driver.findElement(By.cssSelector(".react-date-picker__calendar-button")).click();
+		driver.findElement(By.cssSelector(".react-calendar__navigation__label")).click();
+		driver.findElement(By.cssSelector(".react-calendar__navigation__label")).click();
+		driver.findElement(By.xpath("//button[text()='" + year + "']")).click();
+		driver.findElements(By.cssSelector(".react-calendar__year-view__months__month"))
+				.get(Integer.parseInt(month) - 1).click();
+		driver.findElement(By.xpath("//abbr[text()='" + date + "']")).click();
+		List<WebElement> cal = driver.findElements(By.cssSelector(".react-date-picker__inputGroup__input"));
+		for (int i = 0; i < cal.size(); i++) {
+			Assert.assertEquals(cal.get(i).getAttribute("value"), expected[i]);
+		}
+
+	}
