@@ -271,7 +271,7 @@ This can be done by using the ChromeOptions class and the reference name has to 
 	}
     }
 
-**How to delete cookies from browser**
+### Delete cookies
 
     driver.manage().deleteAllCookies();
     driver.manage().deleteCookieName("fsufsfjk");
