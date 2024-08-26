@@ -44,3 +44,29 @@
 	}
 
     }
+
+## Open links in diff. tab
+There were around 30 links in our link which we needed to validate wether they are working on each test. so we used to click the link and come back to main link and then so on due to this the execution time was about around 10 mins as we have to wait each time when we click the link and return back to main link. So to overcome this we introduced the iterator concept and opened all the links in single shot on different tabs and by using the iterator concept we grabbed the each tittle and reduced the our test time to less then a minute.
+
+    public class Demo {
+
+	public static void main(String[] args) throws InterruptedException {
+		WebDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://rahulshettyacademy.com/AutomationPractice/");
+		List<WebElement> links = driver.findElements(By.xpath("(//tr/td/ul)[1]//a"));
+
+		for (int i = 1; i < links.size(); i++) {
+			links.get(i).sendKeys(Keys.CONTROL, Keys.ENTER);
+		}
+
+		Set<String> window = driver.getWindowHandles();
+		Iterator<String> it = window.iterator();
+		while (it.hasNext()) {
+			driver.switchTo().window(it.next());
+			System.out.println(driver.getTitle());
+		}
+
+	 }
+
+    }
