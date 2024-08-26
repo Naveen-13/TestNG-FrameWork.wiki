@@ -239,7 +239,7 @@ We need to use the javascriptExecutor to perform scrolling
     }
 
 
-**Handling HTTPS certifications in Automated browsers**
+### Handling HTTPS certifications
 
 This can be done by using the ChromeOptions class and the reference name has to be passed as an argument to the ChromeDriver object
 
