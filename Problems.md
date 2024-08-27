@@ -95,3 +95,48 @@ There were around 30 links in our link which we needed to validate wether they a
 		}
 
 	}
+
+## Java Streams
+* Filter
+* ForEach
+* Sorting
+* Limit
+* Map
+* Count
+* Merging
+* distinct
+
+	public static void main(String[] args) throws InterruptedException {
+		List<String> arr1 = Arrays.asList("Naveen","Vishal","Tom","Jerry","Rahul");
+		List<String> arr2 = Arrays.asList("Hector", "Thomas", "Valkarie", "Linda");
+		//Print name which starts with req letter
+		arr1.stream().filter(a->a.startsWith("N")).forEach(a->System.out.println(a));
+		
+		//print name which has length less than 4
+		arr1.stream().filter(a->a.length()<4).forEach(a->System.out.println(a));
+		
+		//print names which has length less than 4 in uppercase
+		arr1.stream().filter(a->a.length()<4).map(a->a.toUpperCase()).forEach(a->System.out.println(a));
+		
+		//perform sorting
+		arr1.stream().filter(a->a.length()>4).sorted().map(a->a.toUpperCase()).forEach(a->System.out.println(a));
+		
+		//limiting the result
+		arr1.stream().filter(a->a.length()>4).sorted().map(a->a.toUpperCase()).limit(1).forEach(a->System.out.println(a));
+		
+		//Merging Two list
+		Stream<String> newStream = Stream.concat(arr1.stream(), arr2.stream());
+		
+		//match it returns boolean
+		Boolean flag = newStream.anyMatch(a->a.equalsIgnoreCase("naveen"));
+		Assert.assertTrue(flag);
+		
+		//collect is used to convert stream into set, list, map
+		List<String> list = arr1.stream().filter(a->a.length()>4).sorted().map(a->a.toUpperCase())
+		.collect(Collectors.toList());
+		
+		//(Distinct) print the unique nums and with sorted
+		List<Integer> nums = Arrays.asList(1,3,3,3,2,2,2,4,5,5,5);
+		nums.stream().distinct().sorted().forEach(n->System.out.println(n));
+		
+ 	}
