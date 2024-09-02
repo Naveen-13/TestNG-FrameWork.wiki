@@ -140,3 +140,31 @@ There were around 30 links in our link which we needed to validate wether they a
 		nums.stream().distinct().sorted().forEach(n->System.out.println(n));
 		
  	}
+
+## Pagination
+	public void test() {
+		WebDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://rahulshettyacademy.com/seleniumPractise/#/offers");
+		driver.findElement(By.xpath("//span[text()='Veg/fruit name']")).click();
+		List<WebElement> veggies = driver.findElements(By.xpath("//tr/td[1]"));
+		List<String> orginalList = veggies.stream().map(s -> s.getText()).collect(Collectors.toList());
+		List<String> sortedList = orginalList.stream().sorted().collect(Collectors.toList());
+		Assert.assertTrue(orginalList.equals(sortedList));
+		List<String> price;
+		do {
+			List<WebElement> row = driver.findElements(By.xpath("//tr/td[1]"));
+			price = row.stream().filter(s -> s.getText().equalsIgnoreCase("Wheat")).map(s -> getprice(s))
+					.collect(Collectors.toList());
+			price.forEach(s -> System.out.println(s));
+			if (price.size() < 1) {
+				driver.findElement(By.xpath("//a[@aria-label='Next']")).click();
+			}
+		} while (price.size() < 1);
+
+	}
+
+	public String getprice(WebElement s) {
+		return s.findElement(By.xpath("following-sibling::td[1]")).getText();
+
+	}
